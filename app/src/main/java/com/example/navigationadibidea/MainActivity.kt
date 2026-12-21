@@ -43,21 +43,21 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         startDestination = HomeRoute
     ) {
         composable<HomeRoute> {
-            HomeScreen(
-                onNavigateToDetail = { name, hours ->
+            LehenengoLeihoa (
+                datuakBistaratu = { modulua, orduak ->
                     navController.navigate(
-                        DetailRoute(moduleName = name, hours = hours)
+                        Modulua(izena = modulua, orduak = orduak)
                     )
                 }
             )
         }
 
-        composable<DetailRoute> { backStackEntry ->
-            val args = backStackEntry.toRoute<DetailRoute>()
-            DetailScreen(
-                moduleName = args.moduleName,
-                hours = args.hours,
-                onBack = { navController.popBackStack() }
+        composable<Modulua> { backStackEntry ->
+            val args = backStackEntry.toRoute<Modulua>()
+            BigarrenLeihoa (
+                moduluIzena = args.izena,
+                orduak = args.orduak,
+                atzeraJoan = { navController.popBackStack() }
             )
         }
     }

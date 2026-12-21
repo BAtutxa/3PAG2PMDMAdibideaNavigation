@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 object HomeRoute
 @Serializable
-data class DetailRoute (
-    val moduleName: String,
-    val hours: Int
+data class Modulua (
+    val izena: String,
+    val orduak: Int
 )

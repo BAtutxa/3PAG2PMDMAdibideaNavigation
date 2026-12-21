@@ -19,8 +19,8 @@ import androidx.compose.ui.unit.dp
 import com.example.navigationadibidea.ui.theme.NavigationAdibideaTheme
 
 @Composable
-fun HomeScreen (
-    onNavigateToDetail:(String, Int) -> Unit
+fun LehenengoLeihoa (
+    datuakBistaratu:(String, Int) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -29,33 +29,33 @@ fun HomeScreen (
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Módulos de 2º DAM", style = MaterialTheme.typography.headlineMedium)
+        Text(text = "PAG 2ko MODULUAK", style = MaterialTheme.typography.headlineMedium)
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = { onNavigateToDetail("PMDM", 120) },
+            onClick = { datuakBistaratu("PMDM", 120) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Ver PMDM")
+            Text("Bistaratu PMDM")
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         Button(
-            onClick = { onNavigateToDetail("Acceso a Datos", 140) },
+            onClick = { datuakBistaratu("Datu Atzipena", 140) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Ver Acceso a Datos")
+            Text("Bistaratu Datu Atzipena")
         }
     }
 }
 
 @Composable
-fun DetailScreen(
-    moduleName: String,
-    hours: Int,
-    onBack: () -> Unit
+fun BigarrenLeihoa(
+    moduluIzena: String,
+    orduak: Int,
+    atzeraJoan: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -64,13 +64,13 @@ fun DetailScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = moduleName, style = MaterialTheme.typography.headlineLarge)
+        Text(text = moduluIzena, style = MaterialTheme.typography.headlineLarge)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "Duración: $hours horas", style = MaterialTheme.typography.bodyLarge)
+        Text(text = "Duración: $orduak horas", style = MaterialTheme.typography.bodyLarge)
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        OutlinedButton(onClick = onBack) {
+        OutlinedButton(onClick = atzeraJoan) {
             Text("Volver atrás")
         }
     }
